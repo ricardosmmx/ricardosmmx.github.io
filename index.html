@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad de Pincelín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, para papás: claro, tranquilo y completo
+   IDEA la hoja de información que viene dentro de la caja de un juguete
+   PICTURE el ícono de Pincelín sobre su cielo azul y un cuadro de «qué guarda la app»
+   COLOUR cielo #1e9be0 en la banda superior, blanco, tinta #22313a, amarillo estrella #ffd54f de acento
+   TYPE Baloo 2 para títulos + Nunito para el texto
+   LAYOUT banda azul con ícono y título; cuadro resumen; secciones en una columna de 70 caracteres */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1c24);--ink:light-dark(#22313a,#e8f1f6);--soft:light-dark(#55656f,#a9bcc7);--sky:light-dark(#1e9be0,#0f5f8f);--sky2:light-dark(#57bdf0,#16466a);--card:light-dark(#f2f9fe,#152a37);--line:light-dark(#d6e8f4,#24435a);--star:#ffd54f;--red:light-dark(#d84343,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header{background:linear-gradient(180deg,var(--sky2),var(--sky));color:#fff}
+header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+header img{width:96px;height:96px;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:6px 0 0;font-weight:600;opacity:.95}
+h2{font-size:26px;margin:38px 0 8px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--sky);font-weight:700}
+:root[data-theme=dark] a{color:#7fd0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#7fd0ff}}
+.sum{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px clamp(16px,3vw,28px);margin-top:-30px;position:relative}
+.sum h2{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:14px}
+td b{white-space:nowrap}
+.no{color:#2e7d32;font-weight:700}
+.yes{color:light-dark(#8a5a00,#ffcf66);font-weight:700}
+:root[data-theme=dark] .no{color:#81c784}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .no{color:#81c784}}
+.note{border-left:5px solid var(--star);padding:4px 0 4px 14px;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+footer{border-top:2px solid var(--line);color:var(--soft);font-size:15px}
+.pend{background:#fff3c4;color:#5d4300;border-radius:8px;padding:2px 8px;font-weight:700}
+@media(max-width:600px){header .wrap{grid-template-columns:1fr}header img{width:76px;height:76px}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="Ícono de Pincelín: una estrella sonriente frente a un arcoíris">
+    <div>
+      <h1>Política de privacidad de Pincelín</h1>
+      <p>App «Pincelín: Colorear y Aprender» para Android · Vigente desde el 7 de diciembre de 2026</p>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <section class="sum" aria-labelledby="resumen">
+      <h2 id="resumen">En resumen</h2>
+      <p>Pincelín es una app para niños de 2 a 8 años. No pedimos cuentas, correos ni fotos, y lo que el niño crea se queda en el teléfono.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Información</th><th>Dónde se guarda</th><th>¿Sale del teléfono?</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Información">Nombre o apodo de cada jugador, su dibujo y color</td><td data-l="Dónde">Solo en el teléfono</td><td data-l="¿Sale?"><span class="no">No</span></td></tr>
+            <tr><td data-l="Información">Dibujos coloreados y dibujos a medias</td><td data-l="Dónde">Solo en el teléfono</td><td data-l="¿Sale?"><span class="no">No</span></td></tr>
+            <tr><td data-l="Información">Puntaje, estrellas, niveles e historial de partidas</td><td data-l="Dónde">Solo en el teléfono</td><td data-l="¿Sale?"><span class="no">No</span></td></tr>
+            <tr><td data-l="Información">Ajustes (sonido, voz, pintar sin salirse)</td><td data-l="Dónde">Solo en el teléfono</td><td data-l="¿Sale?"><span class="no">No</span></td></tr>
+            <tr><td data-l="Información">Datos técnicos para mostrar anuncios</td><td data-l="Dónde">Google AdMob</td><td data-l="¿Sale?"><span class="yes">Sí, a Google</span></td></tr>
+            <tr><td data-l="Información">Pago de «Quitar anuncios» (solo si se compra)</td><td data-l="Dónde">Google Play</td><td data-l="¿Sale?"><span class="yes">Lo procesa Google</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="toc" aria-label="Secciones">
+        <li><a href="#quien">Quién la publica</a></li>
+        <li><a href="#guarda">Qué guarda</a></li>
+        <li><a href="#ninos">Niños</a></li>
+        <li><a href="#anuncios">Anuncios</a></li>
+        <li><a href="#compras">Compras</a></li>
+        <li><a href="#borrar">Borrar datos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </section>
+
+    <h2 id="quien">Quién publica Pincelín</h2>
+    <p>Pincelín la publica <b>Ricardo Santiago Mancilla</b> («nosotros»). Esta política explica qué información usa la app, para qué y qué control tienen los papás sobre ella.</p>
+
+    <h2 id="guarda">Qué guarda la app y dónde</h2>
+    <p>La app guarda la siguiente información <b>solo en la memoria del teléfono</b>. No la enviamos a ningún servidor y nosotros no podemos verla:</p>
+    <ul>
+      <li><b>Perfiles de jugador:</b> el nombre o apodo que se escriba, el dibujo y el color elegidos. Recomendamos usar un apodo.</li>
+      <li><b>Dibujos:</b> los dibujos terminados que se guardan en «Mis dibujos» y los que quedan a medias.</li>
+      <li><b>Progreso:</b> puntaje, estrellas, niveles, historial de las últimas partidas y qué preguntas ya salieron.</li>
+      <li><b>Ajustes:</b> sonido, voz, pintar sin salirse de la línea, el límite de tiempo diario que elijan los papás y si se compró «Quitar anuncios».</li>
+    </ul>
+    <p>Los juegos funcionan sin internet. La app no pide acceso a la cámara, al micrófono, a los contactos, a las fotos ni a la ubicación, y no tiene chat ni enlaces a otras páginas para los niños.</p>
+    <p>La voz que lee las instrucciones la produce el motor de voz instalado en el teléfono (o grabaciones incluidas en la app). Ese motor es parte del sistema Android y se rige por la política de su fabricante.</p>
+
+    <h2 id="ninos">Privacidad de los niños</h2>
+    <p>Pincelín está diseñada para niños y cumple el programa de Familias de Google Play. No pedimos a los niños datos personales y no los recopilamos. La zona de papás, donde están los ajustes, la compra y la opción de borrar jugadores, está protegida con una pregunta para adultos.</p>
+
+    <h2 id="anuncios">Anuncios</h2>
+    <p>Para mantener la app gratuita, Pincelín muestra anuncios de <b>Google AdMob</b>. Se pueden quitar con la compra «Quitar anuncios». Los configuramos así:</p>
+    <ul>
+      <li>Todos los anuncios se piden como dirigidos a niños: <b>no son personalizados</b> y solo son de clasificación para todo público (G).</li>
+      <li>La app <b>no usa el identificador de publicidad</b> del teléfono.</li>
+      <li>El banner aparece solo en los menús, nunca mientras se juega o se colorea. Un anuncio de pantalla completa puede aparecer al terminar una partida, como máximo uno cada 4 minutos.</li>
+    </ul>
+    <p>Para mostrar anuncios, Google puede recibir datos técnicos del dispositivo, como la dirección IP, información del dispositivo y de la app, y datos de diagnóstico. Google los trata según su propia política: <a href="https://policies.google.com/privacy">Política de privacidad de Google</a> y <a href="https://policies.google.com/technologies/ads">cómo usa Google los datos en la publicidad</a>. Nosotros no recibimos esos datos.</p>
+
+    <h2 id="compras">Compras dentro de la app</h2>
+    <p>La compra «Quitar anuncios» es un pago único que hace un adulto desde la zona de papás. El pago lo procesa <b>Google Play</b>: nosotros no recibimos datos de la tarjeta ni de la cuenta de quien paga, solo la confirmación de que la compra existe, para quitar los anuncios.</p>
+
+    <h2 id="borrar">Cómo borrar los datos</h2>
+    <ul>
+      <li>En <b>Papás → Jugadores</b> se puede borrar un jugador con su puntaje y sus dibujos.</li>
+      <li>En <b>Papás</b> se puede reiniciar el puntaje o borrar los dibujos del jugador actual.</li>
+      <li>Al desinstalar Pincelín se borra todo lo que la app guardó en el teléfono.</li>
+    </ul>
+    <p>Como nosotros no guardamos datos de los jugadores, no tenemos información que entregar ni borrar en nuestros sistemas.</p>
+
+    <h2>Cambios a esta política</h2>
+    <p>Si la app cambia la forma en que usa la información, actualizaremos esta página y la fecha de vigencia de arriba antes de publicar la nueva versión.</p>
+
+    <h2 id="contacto">Contacto</h2>
+    <p>Para cualquier duda sobre privacidad escríbenos a <a href="mailto:viri.carral26@gmail.com">viri.carral26@gmail.com</a>.</p>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">Pincelín: Colorear y Aprender · Política de privacidad vigente desde el 7 de diciembre de 2026.</div>
+</footer>
+</body>
+</html>
